@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %} Add Course{% endblock %}
+
+{% block content %}
+<div class="course-form-page">
+    <div class="course-form-left">
+        <h1>Create Course</h1>
+        <p>Add a new course</p>
+        <img src="{{ url_for('static', filename='images/image3.jpg') }}" alt="Create course">
+    </div>
+    <div class="course-form-right">
+        <form method="post" action="{{ url_for('create_course') }}" class="course-form">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="{{ title or '' }}"required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4"required>{{ description or description or '' }}</textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="teacher_id">Teacher</label>
+                <select id="teacher_id" name="teacher_id" required>
+                    {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}">{{ teacher.username }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn-course-create">Create Course</button>
+
+            <p class="course-form-links">
+                <a href="{{ url_for('list_courses') }}">Back to Courses</a>
+                <a href="{{ url_for('list_courses') }}">Cancel</a>
+            </p>
+
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

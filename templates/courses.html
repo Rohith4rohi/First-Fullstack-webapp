@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %} Courses List {% endblock %}
+
+{% block content %}
+<div class="courses-page">
+    <div class="courses-header">
+        <div class="courses-header-text">
+            {% if session.get('role')=='teacher' %}
+            <h1>Courses</h1>
+            <p>View and manage your courses</p>
+            {% else %}
+            <h1>Browse Courses</h1>
+            <p>Explore and enroll in courses</p>
+            {% endif %}
+        </div>
+        {% if session.get('role') == 'teacher' %}
+        <a href="{{ url_for('create_course') }}" class="btn-add-course">Add Course</a>
+        {% endif %}
+    </div>
+    {% if courses %}
+    <div class="courses-grid">
+        {% for course in courses %}
+        <div class="course-card">
+            <h2>
+                <a href="{{ url_for('course_detail', id=course.id) }}">{{ course.title }}</a>
+            </h2>
+            <p class="course-description">{{ (course.description or '-')[:120] }}{% if course.description and course.description|length > 120 %}...{% endif %}</p>
+            <p class="course-teacher">By {{ course.teacher.username if course.teacher else 'Unknown' }}</p>
+            
+            <div class="course-actions">
+                {% if session.get('role') == 'teacher' and course.teacher_id == session.get('user_id') %}
+                <a href="{{ url_for('course_enrollments', id=course.id) }}">Enrollments</a>
+                <a href="{{ url_for('edit_course', id=course.id) }}">Edit</a>
+                <a href="{{ url_for('course_delete', id=course.id) }}" onclick="return confirm('Delete this course?')"> Delete</a>
+                {% else %}
+                <a href="{{ url_for('course_detail', id=course.id) }}">View</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="course-empty">
+        <p>No Course Yet.</p>
+        {% if session.get('role')=='teacher' %}
+        <a href="{{url_for('create_course')}}" class="btn-add-course">Create Course</a>
+        {% else %}
+        <p>Check back later for new courses.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

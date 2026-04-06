@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %} Home LMS Page {% endblock %}
+
+{% block content %}
+<div class="home-section hero">
+
+    <div class="hero-text">
+        <p class="hero-tagline">An Online Platform</p>
+        <h1>A Smart Platform for <br> Tutors & Students</h1>
+        <a class="hero-cta" href="{{url_for('register')}}">Start Free Trail</a>
+
+    </div>
+    <div class="hero-img" >
+        <img src="{{url_for('static', filename='images/image1.jpg')}}" alt="Text">
+    </div>
+</div>
+<div class="home-section stats">
+    <div class="stats-inner">
+        <div class="stat-card">
+            <span class="number">500+</span>
+            <span class="label">Experts</span>
+        </div>
+        <div class="stat-card">
+            <span class="number">10K+</span>
+            <span class="label">Student Enrolled</span>
+        </div>
+        <div class="stat-card">
+            <span class="number">5K+</span>
+            <span class="label">Total Classes</span>
+        </div>
+    </div>
+</div>
+
+<div class="home-section features">
+        <div class="Features-img">
+            <img src="{{url_for('static',filename='images/image2.png')}}" alt="student">
+        </div>
+        <div class="features-text">
+            <h2>Key Features</h2>
+            <ul class="feature-list">
+                <li>Expert instructors with real-world experience</li>
+                <li>Flexible learning anytime, anywhere</li>
+                <li>Interactive courses with practical examples</li>
+                <li>Certifications to boost your career</li>
+                <li>User-friendly and engaging learning platform</li>
+            </ul>
+        </div>
+</div>
+
+{% endblock %}
